@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 540" role="img" aria-labelledby="title desc">
+<title id="title">Deterministic incident facts versus LLM language synthesis</title>
+<desc id="desc">A client sends Kafka lag readings to FastAPI. Python calculates the exact lag change for the rules path. For language explanations it passes trusted facts to Ollama, which generates text tokens progressively. The API streams tokens and reports latency. No broker connection is required.</desc>
+<rect width="920" height="540" rx="18" fill="#0b1220"/>
+<text x="460" y="42" text-anchor="middle" fill="#f8fafc" font-size="24" font-family="Arial" font-weight="bold">Mission 001: Why add an LLM to an API?</text>
+<rect x="300" y="64" width="320" height="72" rx="12" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+<text x="460" y="91" text-anchor="middle" fill="white" font-size="18" font-family="Arial">Client prompt + Kafka metrics</text>
+<text x="460" y="116" text-anchor="middle" fill="#cbd5e1" font-size="14" font-family="Arial">incoming=500/s, processed=200/s, lag=1200</text>
+<path d="M460 136 V169" stroke="#cbd5e1" stroke-width="3"/>
+<polygon points="453,162 467,162 460,173" fill="#cbd5e1"/>
+<rect x="320" y="172" width="280" height="58" rx="12" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2"/>
+<text x="460" y="194" text-anchor="middle" fill="white" font-size="18" font-family="Arial" font-weight="bold">FastAPI</text>
+<text x="460" y="215" text-anchor="middle" fill="white" font-size="13" font-family="Arial">Validate request and calculate facts</text>
+<path d="M460 230 V252 H230 V283 M460 252 H690 V283" stroke="#cbd5e1" stroke-width="3" fill="none"/>
+<polygon points="223,277 237,277 230,289" fill="#cbd5e1"/>
+<polygon points="683,277 697,277 690,289" fill="#cbd5e1"/>
+<rect x="60" y="287" width="340" height="105" rx="12" fill="#064e3b" stroke="#6ee7b7" stroke-width="2"/>
+<text x="230" y="313" text-anchor="middle" fill="white" font-size="19" font-family="Arial" font-weight="bold">RULES endpoint</text>
+<text x="230" y="341" text-anchor="middle" fill="#d1fae5" font-size="16" font-family="Arial">500 - 200 = +300 messages/s</text>
+<text x="230" y="369" text-anchor="middle" fill="#d1fae5" font-size="14" font-family="Arial">Fast • auditable • exact arithmetic</text>
+<rect x="520" y="287" width="340" height="105" rx="12" fill="#4c1d95" stroke="#c4b5fd" stroke-width="2"/>
+<text x="690" y="313" text-anchor="middle" fill="white" font-size="19" font-family="Arial" font-weight="bold">OLLAMA endpoint</text>
+<text x="690" y="339" text-anchor="middle" fill="#ede9fe" font-size="14" font-family="Arial">Prompt + trusted facts → next tokens</text>
+<text x="690" y="366" text-anchor="middle" fill="#ede9fe" font-size="14" font-family="Arial">Interpretation, hypotheses, next checks</text>
+<path d="M230 392 V433 M690 392 V433" stroke="#cbd5e1" stroke-width="3"/>
+<rect x="61" y="434" width="339" height="64" rx="12" fill="#134e4a" stroke="#5eead4"/>
+<text x="230" y="457" text-anchor="middle" fill="white" font-size="16" font-family="Arial">JSON: observed trend = growing</text>
+<text x="230" y="480" text-anchor="middle" fill="#ccfbf1" font-size="13" font-family="Arial">No speculation about root cause</text>
+<rect x="520" y="434" width="339" height="64" rx="12" fill="#78350f" stroke="#fcd34d"/>
+<text x="690" y="457" text-anchor="middle" fill="white" font-size="16" font-family="Arial">SSE: tokens → metrics</text>
+<text x="690" y="480" text-anchor="middle" fill="#fef3c7" font-size="13" font-family="Arial">TTFT • output tokens/s • hypotheses</text>
+<text x="460" y="526" text-anchor="middle" fill="#94a3b8" font-size="13" font-family="Arial">LLM adds flexible language generation — not guaranteed factual correctness.</text>
+</svg>
