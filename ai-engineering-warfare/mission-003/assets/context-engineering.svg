@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" role="img" aria-labelledby="title desc">
+<title id="title">Context engineering comparison</title>
+<desc id="desc">Three ways to assemble context from Kafka incidents: question-only, focused evidence, and noisy logs; all use the same Ollama model, with latency, token and answer checks afterward.</desc>
+<rect width="900" height="540" rx="18" fill="#0b1220"/>
+<text x="450" y="44" font-family="Arial" fill="#f8fafc" font-size="26" text-anchor="middle" font-weight="bold">Mission 003 — Right Context, Right Answer</text>
+<rect x="265" y="65" width="370" height="60" rx="12" fill="#1e293b" stroke="#cbd5e1" stroke-width="2"/>
+<text x="450" y="90" font-family="Arial" fill="white" font-size="18" text-anchor="middle">Why is Kafka lag rising?</text>
+<text x="450" y="113" font-family="Arial" fill="#cbd5e1" font-size="14" text-anchor="middle">Same question in every experiment</text>
+<path d="M450 125 V154 M145 154 H755 M145 154 V177 M450 154 V177 M755 154 V177" stroke="#94a3b8" stroke-width="3" fill="none"/>
+<rect x="20" y="180" width="250" height="120" rx="12" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+<text x="145" y="213" font-family="Arial" font-size="20" fill="white" text-anchor="middle">A: Minimal</text>
+<text x="145" y="246" font-family="Arial" font-size="16" fill="#cbd5e1" text-anchor="middle">Question only</text>
+<text x="145" y="275" font-family="Arial" font-size="13" fill="#cbd5e1" text-anchor="middle">Missing incident evidence</text>
+<rect x="325" y="180" width="250" height="120" rx="12" fill="#064e3b" stroke="#6ee7b7" stroke-width="2"/>
+<text x="450" y="213" font-family="Arial" font-size="20" fill="white" text-anchor="middle">B: Focused</text>
+<text x="450" y="244" font-family="Arial" font-size="15" fill="#d1fae5" text-anchor="middle">500/s incoming · 200/s processed</text>
+<text x="450" y="268" font-family="Arial" font-size="15" fill="#d1fae5" text-anchor="middle">+300/s lag growth · CPU 95%</text>
+<rect x="630" y="180" width="250" height="120" rx="12" fill="#78350f" stroke="#fcd34d" stroke-width="2"/>
+<text x="755" y="213" font-family="Arial" font-size="20" fill="white" text-anchor="middle">C: Noisy</text>
+<text x="755" y="245" font-family="Arial" font-size="16" fill="#fef3c7" text-anchor="middle">Same facts + 180 logs</text>
+<text x="755" y="274" font-family="Arial" font-size="13" fill="#fef3c7" text-anchor="middle">Higher input-token demand</text>
+<path d="M145 300 V335 M450 300 V335 M755 300 V335 M145 335 H755 M450 335 V367" stroke="#94a3b8" stroke-width="3" fill="none"/>
+<rect x="280" y="367" width="340" height="64" rx="12" fill="#4c1d95" stroke="#c4b5fd" stroke-width="2"/>
+<text x="450" y="393" font-family="Arial" font-size="21" fill="white" text-anchor="middle">Same Ollama Model</text>
+<text x="450" y="417" font-family="Arial" font-size="14" fill="#ede9fe" text-anchor="middle">Temperature 0.1 · output limit 170</text>
+<path d="M450 431 V457" stroke="#94a3b8" stroke-width="3"/>
+<rect x="80" y="460" width="740" height="64" rx="12" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2"/>
+<text x="450" y="484" font-family="Arial" font-size="20" fill="white" text-anchor="middle">Measure: Tokens · Prefill · TTFT · Decode · Grounding</text>
+<text x="450" y="507" font-family="Arial" font-size="14" fill="#dbeafe" text-anchor="middle">More text is not automatically better evidence or a better answer</text>
+</svg>
