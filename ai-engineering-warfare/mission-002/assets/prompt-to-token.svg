@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" role="img" aria-labelledby="title desc">
+<title id="title">From HTTP prompt to autoregressively generated output</title><desc id="desc">FastAPI forwards a Kafka incident prompt to Ollama, which tokenizes, embeds, processes attention in prefill and predicts output tokens iteratively. The client measures time to first token and total duration.</desc>
+<rect width="1000" height="680" rx="20" fill="#0b1220"/>
+<text x="500" y="45" fill="white" font-size="28" font-family="Arial" text-anchor="middle" font-weight="bold">Mission 002 • How your prompt becomes LLM tokens</text>
+<rect x="190" y="72" width="620" height="82" rx="14" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+<text x="500" y="103" fill="white" font-size="20" font-family="Arial" text-anchor="middle">User prompt + trusted Kafka facts</text>
+<text x="500" y="129" fill="#cbd5e1" font-size="16" font-family="Arial" text-anchor="middle">500 incoming/s · 200 processed/s · backlog growing +300/s</text>
+<path d="M500 154 V182" stroke="#94a3b8" stroke-width="3"/>
+<polygon points="492,176 508,176 500,188" fill="#94a3b8"/>
+<rect x="315" y="190" width="370" height="60" rx="12" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2"/>
+<text x="500" y="214" fill="white" font-size="20" text-anchor="middle" font-family="Arial">FastAPI → Ollama</text>
+<text x="500" y="236" fill="#dbeafe" font-size="14" text-anchor="middle" font-family="Arial">HTTP /api/generate • stream=true</text>
+<path d="M500 250 V280" stroke="#94a3b8" stroke-width="3"/>
+<rect x="45" y="282" width="260" height="126" rx="12" fill="#164e63" stroke="#67e8f9" stroke-width="2"/>
+<text x="175" y="314" fill="white" font-size="20" font-family="Arial" text-anchor="middle">1. Tokenize</text>
+<text x="175" y="342" fill="#cffafe" font-size="16" font-family="Arial" text-anchor="middle">words/subwords → IDs</text>
+<text x="175" y="371" fill="#cffafe" font-size="15" font-family="Arial" text-anchor="middle">Embed + positions</text>
+<text x="175" y="391" fill="#cffafe" font-size="13" font-family="Arial" text-anchor="middle">model-specific tokenizer</text>
+<path d="M305 344 H362" stroke="#94a3b8" stroke-width="3"/><polygon points="354,336 366,344 354,352" fill="#94a3b8"/>
+<rect x="365" y="282" width="270" height="126" rx="12" fill="#4c1d95" stroke="#c4b5fd" stroke-width="2"/>
+<text x="500" y="313" fill="white" font-size="20" font-family="Arial" text-anchor="middle">2. Prefill + attention</text>
+<text x="500" y="342" fill="#ede9fe" font-size="15" font-family="Arial" text-anchor="middle">Tokens interact in context</text>
+<text x="500" y="369" fill="#ede9fe" font-size="15" font-family="Arial" text-anchor="middle">Prepare K/V state</text>
+<text x="500" y="390" fill="#ede9fe" font-size="13" font-family="Arial" text-anchor="middle">Input processing dominates here</text>
+<path d="M635 344 H692" stroke="#94a3b8" stroke-width="3"/><polygon points="684,336 696,344 684,352" fill="#94a3b8"/>
+<rect x="695" y="282" width="260" height="126" rx="12" fill="#064e3b" stroke="#6ee7b7" stroke-width="2"/>
+<text x="825" y="313" fill="white" font-size="20" font-family="Arial" text-anchor="middle">3. Decode</text>
+<text x="825" y="341" fill="#d1fae5" font-size="15" font-family="Arial" text-anchor="middle">Predict token → append</text>
+<text x="825" y="367" fill="#d1fae5" font-size="15" font-family="Arial" text-anchor="middle">Repeat until stop</text>
+<text x="825" y="390" fill="#d1fae5" font-size="13" font-family="Arial" text-anchor="middle">Autoregressive generation</text>
+<path d="M825 408 V451 H500 V472" stroke="#6ee7b7" stroke-width="3" fill="none"/><polygon points="492,466 508,466 500,478" fill="#6ee7b7"/>
+<rect x="220" y="480" width="560" height="80" rx="13" fill="#78350f" stroke="#fcd34d" stroke-width="2"/>
+<text x="500" y="509" fill="white" font-size="20" font-family="Arial" text-anchor="middle">Streaming response to user</text>
+<text x="500" y="538" fill="#fef3c7" font-size="16" font-family="Arial" text-anchor="middle">first text chunk → next chunks → final metrics</text>
+<rect x="100" y="588" width="800" height="58" rx="10" fill="#1e293b" stroke="#94a3b8"/>
+<text x="500" y="610" fill="white" font-size="17" font-family="Arial" text-anchor="middle">Measure: client TTFT • Ollama prefill • decode tokens/s • total time</text>
+<text x="500" y="632" fill="#cbd5e1" font-size="14" font-family="Arial" text-anchor="middle">Attention uses context; it does NOT verify Kafka facts or discover root cause.</text>
+</svg>
