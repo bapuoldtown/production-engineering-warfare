@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 710" role="img" aria-labelledby="t d">
+<title id="t">Mission 003 complete AI workload</title><desc id="d">FastAPI selects context from a simulated Kafka incident, sends a prompt to Ollama for tokenization, attention prefill and sequential decoding. Response is validated against schema and deterministic facts. Timing metrics are recorded.</desc>
+<rect width="1080" height="710" fill="#0b1220" rx="22"/>
+<text x="540" y="42" text-anchor="middle" fill="#f8fafc" font-family="Arial" font-size="30" font-weight="700">MISSION 003 — FROM EVIDENCE TO VALIDATED ANSWER</text>
+<rect x="305" y="66" width="470" height="66" rx="13" stroke="#94a3b8" stroke-width="2" fill="#1e293b"/>
+<text x="540" y="93" text-anchor="middle" fill="#fff" font-family="Arial" font-size="20" font-weight="bold">Client → FastAPI /v1/analyze</text>
+<text x="540" y="117" text-anchor="middle" fill="#cbd5e1" font-family="Arial" font-size="15">Why is payments-cg lag increasing?</text>
+<path d="M540 132 V162" stroke="#94a3b8" stroke-width="3"/>
+<rect x="50" y="166" width="980" height="105" rx="14" fill="#102c52" stroke="#60a5fa" stroke-width="2"/>
+<text x="540" y="194" text-anchor="middle" fill="#bfdbfe" font-family="Arial" font-size="21" font-weight="bold">1. CONTEXT ENGINEERING — ORDINARY PYTHON</text>
+<text x="540" y="223" text-anchor="middle" fill="#fff" font-family="Arial" font-size="17">Pick relevant facts: incoming 500/s · processed 200/s · lag 1200 · CPU 95%</text>
+<text x="540" y="251" text-anchor="middle" fill="#bfdbfe" font-family="Arial" font-size="15">Minimal vs focused vs noisy context • deterministic backlog growth = +300/s</text>
+<path d="M540 271 V295" stroke="#94a3b8" stroke-width="3"/>
+<rect x="50" y="300" width="980" height="215" rx="16" fill="#1e1b4b" stroke="#a78bfa" stroke-width="2"/>
+<text x="540" y="332" text-anchor="middle" fill="#ddd6fe" font-family="Arial" font-size="22" font-weight="bold">2. OLLAMA MODEL INFERENCE</text>
+<rect x="73" y="355" width="280" height="127" rx="12" fill="#312e81" stroke="#c4b5fd"/>
+<text x="213" y="381" text-anchor="middle" fill="#fff" font-family="Arial" font-size="19">Input tokens</text>
+<text x="213" y="410" text-anchor="middle" fill="#e9d5ff" font-family="Arial" font-size="15">Text → IDs → embeddings</text>
+<text x="213" y="445" text-anchor="middle" fill="#e9d5ff" font-family="Arial" font-size="16">prompt_eval_count</text>
+<path d="M353 414 H387" stroke="#ddd6fe" stroke-width="3"/>
+<rect x="390" y="355" width="280" height="127" rx="12" fill="#312e81" stroke="#c4b5fd"/>
+<text x="530" y="381" text-anchor="middle" fill="#fff" font-family="Arial" font-size="19">Prefill + attention</text>
+<text x="530" y="410" text-anchor="middle" fill="#e9d5ff" font-family="Arial" font-size="15">Process context; build KV state</text>
+<text x="530" y="445" text-anchor="middle" fill="#e9d5ff" font-family="Arial" font-size="16">prompt_eval_duration</text>
+<path d="M670 414 H704" stroke="#ddd6fe" stroke-width="3"/>
+<rect x="707" y="355" width="298" height="127" rx="12" fill="#064e3b" stroke="#6ee7b7"/>
+<text x="856" y="381" text-anchor="middle" fill="#fff" font-family="Arial" font-size="19">Autoregressive decode</text>
+<text x="856" y="410" text-anchor="middle" fill="#d1fae5" font-family="Arial" font-size="15">Token → append → next token</text>
+<text x="856" y="445" text-anchor="middle" fill="#d1fae5" font-family="Arial" font-size="16">eval_count / eval_duration</text>
+<path d="M540 515 V540" stroke="#94a3b8" stroke-width="3"/>
+<rect x="60" y="546" width="960" height="74" rx="12" fill="#78350f" stroke="#fcd34d" stroke-width="2"/>
+<text x="540" y="574" text-anchor="middle" fill="#fff" font-family="Arial" font-size="21" font-weight="bold">3. RESPONSE VALIDATION</text>
+<text x="540" y="601" text-anchor="middle" fill="#fef3c7" font-family="Arial" font-size="16">JSON schema • verify +300/s only if evidence exists • reject unproven root cause</text>
+<path d="M540 620 V643" stroke="#94a3b8" stroke-width="3"/>
+<rect x="130" y="648" width="820" height="48" rx="10" fill="#134e4a" stroke="#5eead4"/>
+<text x="540" y="668" text-anchor="middle" fill="#fff" font-family="Arial" font-size="18" font-weight="bold">4. RETURN JSON + OBSERVABILITY</text>
+<text x="540" y="685" text-anchor="middle" fill="#ccfbf1" font-family="Arial" font-size="13">Validation status • TTFT • input/output tokens • prefill/decode • tokens/s</text>
+</svg>
